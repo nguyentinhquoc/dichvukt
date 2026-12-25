@@ -3,6 +3,8 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { DoiChieuNganHangController } from './doi-chieu-ngan-hang/doi-chieu-ngan-hang.controller';
+import { DoiChieuNganHangService } from './doi-chieu-ngan-hang/doi-chieu-ngan-hang.service';
 import { AuthModule } from './auth/auth.module';
 import { CompanyModule } from './company/company.module';
 import { User } from './entities/user.entity';
@@ -27,7 +29,7 @@ import { CompanyInfo } from './entities/company-info.entity';
     AuthModule,
     CompanyModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [AppController, DoiChieuNganHangController],
+  providers: [AppService, DoiChieuNganHangService],
 })
 export class AppModule {}

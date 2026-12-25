@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable, OnModuleInit, UnauthorizedException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { JwtService } from '@nestjs/jwt';
@@ -6,19 +6,23 @@ import * as bcrypt from 'bcrypt';
 import { User } from '../entities/user.entity';
 
 @Injectable()
-export class AuthService {
+export class AuthService implements OnModuleInit {
   constructor(
     @InjectRepository(User)
     private userRepository: Repository<User>,
     private jwtService: JwtService,
   ) {
-    // this.seedDefaultUser();
+    // seed chạy ở onModuleInit
+  }
+
+  async onModuleInit() {
+    await this.seedDefaultUser();
   }
 
   // Seed user mặc định với password đã hash
   async seedDefaultUser() {
     const existingUser = await this.userRepository.findOne({
-      where: { username: 'admin' },
+      where: { username: 'tuyetvan' },
     });
 
     if (!existingUser) {
@@ -34,7 +38,7 @@ export class AuthService {
       });
 
       await this.userRepository.save(defaultUser);
-      console.log('✅ Default user created: username=admin, password=123321231');
+      console.log('✅ Default user created: username=tuyetvan, password=111');
     }
   }
 

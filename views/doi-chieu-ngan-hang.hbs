@@ -1,0 +1,28 @@
+<div class="container py-5">
+    <div class="mx-auto" style="max-width:800px;">
+        <h4 class="fw-bold mb-4">Đối chiếu ngân hàng</h4>
+        <div class="card shadow mb-4 border-start border-4 border-primary">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3 text-primary">📊 Tải lên 2 file Excel</h5>
+                <p class="text-muted">
+                    Thêm 2 cột "Số Tiền" và "Số Hóa đơn" vào file sao kê (file nguồn 2) dựa trên hóa đơn CK ở
+                    sheet HoaDon_TongQuat (file nguồn 1). Kết quả tải về là file đích.
+                </p>
+                <form action="/doi-chieu-ngan-hang/upload" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">File nguồn 1 (hóa đơn - HoaDon_TongQuat)</label>
+                        <input class="form-control" type="file" name="file1" accept=".xlsx" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">File nguồn 2 (sao kê ngân hàng)</label>
+                        <input class="form-control" type="file" name="file2" accept=".xlsx" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Xử lý và tải file đích</button>
+                </form>
+            </div>
+        </div>
+        {{#if error}}
+        <div class="alert alert-danger">{{error}}</div>
+        {{/if}}
+    </div>
+</div>

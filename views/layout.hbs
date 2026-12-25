@@ -196,6 +196,13 @@
               </a>
             </li>
 
+            <li class="menu-item" id="menu-doi-chieu-ngan-hang">
+              <a href="/doi-chieu-ngan-hang" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-transfer"></i>
+                <div data-i18n="BankReconcile">Đối chiếu ngân hàng</div>
+              </a>
+            </li>
+
             <!-- Layouts -->
             {{!-- <li class="menu-item">
               <a href="javascript:void(0);" class="menu-link menu-toggle">
@@ -725,6 +732,8 @@
           document.getElementById('menu-bien-ban-giao-nhan').classList.add('active');
         } else if (currentUrl.includes('/don-dat-hang-ben-mua')) {
           document.getElementById('menu-don-dat-hang-ben-mua').classList.add('active');
+        } else if (currentUrl.startsWith('/doi-chieu-ngan-hang')) {
+          document.getElementById('menu-doi-chieu-ngan-hang').classList.add('active');
         } else if (currentUrl.includes('/bien-ban-giao-nhan-ben-mua')) {
           document.getElementById('menu-bien-ban-giao-nhan-ben-mua').classList.add('active');
         }

@@ -3,7 +3,7 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import { join } from 'path';
 import cookieParser from 'cookie-parser';
-import { AuthExceptionFilter } from 'src/auth/auth.filter';
+import { AuthExceptionFilter } from './auth/auth.filter';
 
 async function bootstrap() {
 

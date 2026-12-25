@@ -32,6 +32,7 @@
     "archiver": "7.0.1",
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
+    "exceljs": "^4.4.0",
     "docxtemplater": "^3.69.0",
     "hbs": "^4.2.0",
     "multer": "^2.0.2",
