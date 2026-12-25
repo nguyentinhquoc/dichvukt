@@ -8,7 +8,16 @@
                     Thêm 2 cột "Số Tiền" và "Số Hóa đơn" vào file sao kê (file nguồn 2) dựa trên hóa đơn CK ở
                     sheet HoaDon_TongQuat (file nguồn 1). Kết quả tải về là file đích.
                 </p>
-                <form action="/doi-chieu-ngan-hang/upload" method="POST" enctype="multipart/form-data">
+                <form id="doiChieuForm" action="/doi-chieu-ngan-hang/upload" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Ngân hàng</label>
+                        <select class="form-select" name="bank" required>
+                            <option value="" disabled selected>-- Chọn ngân hàng --</option>
+                            {{#each banks}}
+                            <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
                     <div class="mb-3">
                         <label class="form-label fw-semibold">File nguồn 1 (hóa đơn - HoaDon_TongQuat)</label>
                         <input class="form-control" type="file" name="file1" accept=".xlsx" required>
@@ -17,12 +26,62 @@
                         <label class="form-label fw-semibold">File nguồn 2 (sao kê ngân hàng)</label>
                         <input class="form-control" type="file" name="file2" accept=".xlsx" required>
                     </div>
-                    <button type="submit" class="btn btn-primary w-100">Xử lý và tải file đích</button>
+                    <button type="submit" class="btn btn-primary w-100" id="doiChieuBtn">Xử lý và tải file đích</button>
                 </form>
             </div>
         </div>
+        <div id="doiChieuResult">
         {{#if error}}
         <div class="alert alert-danger">{{error}}</div>
         {{/if}}
+        </div>
     </div>
 </div>
+
+<script>
+  (function () {
+    var form = document.getElementById('doiChieuForm');
+    var btn = document.getElementById('doiChieuBtn');
+    var out = document.getElementById('doiChieuResult');
+    function show(cls, html) { out.innerHTML = '<div class="alert ' + cls + '">' + html + '</div>'; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = 'Đang xử lý...';
+      out.innerHTML = '';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'X-Requested-With': 'fetch' } })
+        .then(function (res) {
+          if (!res.ok) {
+            return res.json().then(function (j) { throw new Error(j.error || 'Có lỗi xảy ra'); });
+          }
+          var matched = res.headers.get('X-Matched') || '';
+          var flagged = parseInt(res.headers.get('X-Flagged') || '0', 10);
+          var m = /filename="([^"]+)"/.exec(res.headers.get('Content-Disposition') || '');
+          var name = m ? m[1] : 'DoiChieu.xlsx';
+          return res.blob().then(function (blob) {
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            var msg = 'Đã tải file <b>' + name + '</b>.<br>Ghép được <b>' + matched + '</b> dòng Ghi có.';
+            if (flagged > 0) {
+              show('alert-warning', msg + '<br><b>' + flagged + '</b> dòng bôi đỏ cần kiểm tra (không có hóa đơn cùng ngày hoặc lệch quá 1000đ).');
+            } else {
+              show('alert-success', msg + '<br>Không có dòng nào cần kiểm tra.');
+            }
+          });
+        })
+        .catch(function (err) {
+          var d = document.createElement('div');
+          d.textContent = err.message;
+          out.innerHTML = '<div class="alert alert-danger">' + d.innerHTML + '</div>';
+        })
+        .finally(function () {
+          btn.disabled = false;
+          btn.textContent = 'Xử lý và tải file đích';
+        });
+    });
+  })();
+</script>
