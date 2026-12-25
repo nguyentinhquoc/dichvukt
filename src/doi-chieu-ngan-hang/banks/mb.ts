@@ -4,6 +4,7 @@ import {
   cellText,
   DoiChieuResult,
   dateKey,
+  fixBooleanFonts,
   insertColumnsAfter,
   matchCredits,
   paintRowsRed,
@@ -21,7 +22,7 @@ export async function xuLyMB(file1: Buffer, file2: Buffer): Promise<DoiChieuResu
   const invoices = readInvoices(file1);
 
   const wb = new ExcelJS.Workbook();
-  await wb.xlsx.load(file2 as any);
+  await wb.xlsx.load(fixBooleanFonts(file2) as any);
   const ws = wb.worksheets[0];
 
   // dòng header: ô "PHÁT SINH CÓ"

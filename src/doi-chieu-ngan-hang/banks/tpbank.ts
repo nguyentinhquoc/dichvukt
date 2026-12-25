@@ -4,6 +4,7 @@ import {
   cellText,
   DoiChieuResult,
   dateKey,
+  fixBooleanFonts,
   insertColumnsAfter,
   matchCredits,
   paintRowsRed,
@@ -20,7 +21,7 @@ export async function xuLyTPBank(file1: Buffer, file2: Buffer): Promise<DoiChieu
   const invoices = readInvoices(file1);
 
   const wb = new ExcelJS.Workbook();
-  await wb.xlsx.load(file2 as any);
+  await wb.xlsx.load(fixBooleanFonts(file2) as any);
   const ws = wb.worksheets[0];
 
   // tìm dòng header (ô chứa "Ghi có")

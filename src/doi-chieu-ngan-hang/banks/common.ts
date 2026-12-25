@@ -1,3 +1,4 @@
+import PizZip from 'pizzip';
 import * as XLSX from 'xlsx';
 import type ExcelJS from 'exceljs';
 
@@ -247,4 +248,19 @@ export function cellText(cell: ExcelJS.Cell): string {
   } catch {
     return '';
   }
+}
+
+/**
+ * Một số file sao kê ghi font dạng <b val="false"/> <strike val="false"/>. exceljs coi sự có mặt của thẻ
+ * là BẬT (bỏ qua val) nên chữ bị đậm, nghiêng, gạch ngang. Xóa các thẻ có val=false/0 trong styles.xml trước khi load.
+ */
+export function fixBooleanFonts(buf: Buffer): Buffer {
+  const zip = new PizZip(buf);
+  const f = zip.file('xl/styles.xml');
+  if (!f) return buf;
+  const xml = f.asText();
+  const fixed = xml.replace(/<(b|i|strike|condense|extend|outline|shadow) val="(false|0)"\s*\/>/g, '');
+  if (fixed === xml) return buf;
+  zip.file('xl/styles.xml', fixed);
+  return zip.generate({ type: 'nodebuffer', compression: 'DEFLATE' });
 }
